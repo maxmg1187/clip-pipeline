@@ -1,0 +1,11 @@
+# secrets
+*.env
+.env*
+secrets/
+
+# python
+__pycache__/
+*.pyc
+
+# docker
+*.tar

@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: clip-watcher
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: clip-watcher
+  template:
+    metadata:
+      labels:
+        app: clip-watcher
+    spec:
+      containers:
+      - name: clip-watcher
+        image: docker.io/library/clip-pipeline:latest
+        imagePullPolicy: Never
+        volumeMounts:
+        - name: game-clips
+          mountPath: /mnt/d/Game Clips
+      volumes:
+      - name: game-clips
+        hostPath:
+          path: /mnt/d/Game Clips
+          type: Directory
